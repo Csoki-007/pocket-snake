@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Snake</title>
+  <meta name="description" content="Pocket Snake is an offline Snake game built with plain HTML, CSS, and JavaScript.">
+  <meta name="theme-color" content="#0f1510">
+  <title>Pocket Snake</title>
   <style>
     :root {
       --bg: #0f1510;
@@ -603,6 +605,8 @@
     const muteButton = document.getElementById("mute-button");
     const volumeSlider = document.getElementById("volume");
     const dpad = document.querySelector(".dpad");
+    const settingsIcon = String.fromCodePoint(0x2699);
+    const closeIcon = String.fromCodePoint(0x2715);
 
     const tileCount = 20;
     const canvasSize = canvas.width;
@@ -645,7 +649,7 @@
 
     function closeSettings() {
       settingsPanel.classList.remove("open");
-      settingsButton.textContent = "⚙";
+      settingsButton.textContent = settingsIcon;
     }
 
     function showOverlay(title, text) {
@@ -1156,7 +1160,7 @@
     });
     settingsButton.addEventListener("click", () => {
       settingsPanel.classList.toggle("open");
-      settingsButton.textContent = settingsPanel.classList.contains("open") ? "✕" : "⚙";
+      settingsButton.textContent = settingsPanel.classList.contains("open") ? closeIcon : settingsIcon;
     });
     muteButton.addEventListener("click", () => {
       muted = !muted;
@@ -1181,7 +1185,7 @@
       }
     });
 
-    settingsButton.textContent = "⚙";
+    settingsButton.textContent = settingsIcon;
     updateMuteButton();
     resetState();
     render(1);
